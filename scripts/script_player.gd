@@ -18,6 +18,7 @@ func _physics_process(delta: float) -> void:
 	if GameManager.atordoado:
 		velocity = Vector2.ZERO
 		move_and_slide()
+		anim.play("romulo_atordoado")
 		return
 	
 	if not invencivel:
@@ -55,6 +56,9 @@ func _physics_process(delta: float) -> void:
 				anim.play("walk")
 			else:
 				anim.play("idle")
+				
+	if Input.is_action_just_pressed("especial"):
+		GameManager.ativar_especial()
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	atacando = false

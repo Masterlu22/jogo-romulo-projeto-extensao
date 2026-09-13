@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://d08g041n52wcq" path="res://icons/IconeReproduzir.PNG" id="7_bn0f3"]
 [ext_resource type="Script" uid="uid://bewe6g58jhsa8" path="res://scripts/pause.gd" id="7_v7i8m"]
 [ext_resource type="Texture2D" uid="uid://cv1clo5q01v5e" path="res://icons/TutorialIcone.PNG" id="7_y434u"]
-[ext_resource type="Texture2D" uid="uid://cy4yjtd7lr6fk" path="res://scenes/tutorial.png" id="9_02sax"]
 [ext_resource type="PackedScene" uid="uid://rxslqid54mig" path="res://personagens coadjuvantes/tartaruga.tscn" id="9_jcrot"]
 [ext_resource type="Script" uid="uid://b2tfx8lxrhjvq" path="res://scripts/tutorial.gd" id="9_pydug"]
 [ext_resource type="Texture2D" uid="uid://b6bhhrog03w5n" path="res://icons/TimerIcone.PNG" id="10_45gbj"]
@@ -24,6 +23,7 @@
 [ext_resource type="Script" uid="uid://dyg512wfqkqv5" path="res://scripts/label_score.gd" id="17_l8t4l"]
 [ext_resource type="Script" uid="uid://bwq4av0685ko6" path="res://scripts/sair_do_game.gd" id="17_xels8"]
 [ext_resource type="Script" uid="uid://hm3n7f02s8rl" path="res://scripts/recomeçar.gd" id="18_ai8ut"]
+[ext_resource type="Texture2D" uid="uid://dq4r84vi48ga5" path="res://scenes/Tutorial de mecânicas (2) (1).png" id="21_1grh0"]
 [ext_resource type="Texture2D" uid="uid://clskl160iyoj1" path="res://icons/Coracao.png" id="23_noqsl"]
 [ext_resource type="Texture2D" uid="uid://bmejlnoptj4or" path="res://personagens coadjuvantes/tartarugaCoadjuvante.png" id="24_1grh0"]
 
@@ -284,7 +284,7 @@ offset_left = 176.0
 offset_top = 74.0
 offset_right = 1064.8889
 offset_bottom = 574.0
-texture = ExtResource("9_02sax")
+texture = ExtResource("21_1grh0")
 expand_mode = 3
 stretch_mode = 5
 

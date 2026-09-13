@@ -48,3 +48,20 @@ func tartaruga_eliminada():
 		atordoado = false
 		await Engine.get_main_loop().create_timer(0.5).timeout
 		Engine.get_main_loop().change_scene_to_file("res://game_over.tscn")
+
+func ativar_especial():
+	if especial < 100.0:
+		return
+		
+	especial = 0.0
+	
+	var cena_baiacu = preload("res://personagens coadjuvantes/baiacuCoadjuvante.tscn") 
+	var cenario = Engine.get_main_loop().root.get_node("Cenario")
+	var viewport_size = Engine.get_main_loop().root.get_viewport().get_visible_rect().size
+	
+	for i in range(3):
+		var baiacu = cena_baiacu.instantiate()
+		baiacu.global_position = Vector2(viewport_size.x * (i + 1) / 4.0, viewport_size.y + 100)
+		cenario.add_child(baiacu)	
+	
+	
