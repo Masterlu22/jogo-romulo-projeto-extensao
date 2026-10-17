@@ -48,7 +48,14 @@ func tartaruga_eliminada():
 		atordoado = false
 		await Engine.get_main_loop().create_timer(0.5).timeout
 		Engine.get_main_loop().change_scene_to_file("res://game_over.tscn")
-
+	
+	var player = get_tree().get_first_node_in_group("player")
+	if player:	
+		player.imune = true
+		await get_tree().create_timer(1.5).timeout
+		if is_instance_valid(player):
+			player.imune = false
+	
 func ativar_especial():
 	if especial < 100.0:
 		return

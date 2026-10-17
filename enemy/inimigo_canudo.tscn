@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://by4tvf1m453xj" path="res://enemy/inimigo_canudo.gd" id="1_3jld6"]
 [ext_resource type="Texture2D" uid="uid://b5jjp8kyw2iyj" path="res://animations/canudoAnimacao.png" id="2_a0jyt"]
+[ext_resource type="Texture2D" uid="uid://qmn0ev1xrvqh" path="res://animations/morte_canudo.png" id="3_a0jyt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dv0ob"]
 atlas = ExtResource("2_a0jyt")
@@ -18,6 +19,38 @@ region = Rect2(640, 0, 320, 320)
 [sub_resource type="AtlasTexture" id="AtlasTexture_dbi1w"]
 atlas = ExtResource("2_a0jyt")
 region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_page2"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ld3j0"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m8s0h"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ifmg"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5nwv3"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0g3e"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ohnx"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(1920, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qfkj"]
+atlas = ExtResource("3_a0jyt")
+region = Rect2(2240, 0, 320, 320)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5dkfk"]
 animations = [{
@@ -37,6 +70,35 @@ animations = [{
 "loop": true,
 "name": &"andando",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_page2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ld3j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m8s0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ifmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5nwv3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0g3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ohnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qfkj")
+}],
+"loop": false,
+"name": &"morte",
+"speed": 40.0
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3jld6"]
@@ -50,7 +112,7 @@ script = ExtResource("1_3jld6")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1886845628]
 scale = Vector2(0.31875, 0.265625)
 sprite_frames = SubResource("SpriteFrames_5dkfk")
-animation = &"andando"
+animation = &"morte"
 autoplay = "andando"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=234149810]

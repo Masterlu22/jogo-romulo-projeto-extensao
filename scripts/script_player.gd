@@ -10,6 +10,9 @@ var atacando = false
 var vida := 100.0
 var invencivel := false;
 var mortes_no_ataque := 0
+var imune := false
+const TEMPO_INVENCIVEL := 1.0
+
 
 func _ready():
 	pass
@@ -87,8 +90,9 @@ func _on_hitbox_espada_body_entered(body):
 				GameManager.adicionar_pontos(60)	
 
 func tomar_dano(origem: Vector2):
-	if invencivel:
+	if invencivel or imune or GameManager.atordoado:
 		return
+		
 	vida -= 7.0
 	barra_vida.value = vida
 	invencivel = true
@@ -102,7 +106,15 @@ func tomar_dano(origem: Vector2):
 		barra_vida.value = vida
 		GameManager.perder_vida()
 	
+	if not is_inside_tree():
+		return
 	await get_tree().create_timer(0.5).timeout
+	
+	if not is_inside_tree():
+		return
 	modulate = Color.WHITE
 	await get_tree().create_timer(0.5).timeout
+	
+	if not is_inside_tree():
+		return
 	invencivel = false

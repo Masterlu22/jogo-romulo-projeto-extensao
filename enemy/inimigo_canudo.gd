@@ -6,6 +6,7 @@ var player: Node2D
 var vida := 100.0
 var alvo_especial = null
 var indo_para_tartaruga := false
+var morrendo := false
 
 @onready var barra_vida = $Barra_vida_canudo
 
@@ -14,7 +15,10 @@ func _ready():
 	player = get_tree().get_first_node_in_group("player")
 
 func _physics_process(delta: float) -> void:
-	if knockback.length() > 0:
+	if morrendo:
+		return
+		
+	if knockback.length() > 1.0:
 		velocity = knockback
 		knockback = knockback.move_toward(Vector2.ZERO, 20.0)
 	elif alvo_especial and is_instance_valid(alvo_especial):
@@ -32,10 +36,19 @@ func _physics_process(delta: float) -> void:
 		var colisao = get_slide_collision(i)
 		if colisao.get_collider() == player:
 			velocity = Vector2.ZERO
+			
+	_checar_dano_continuo()		
 
 func tomar_dano(quantidade: float):
+	if morrendo:
+		return
+		
 	vida -= quantidade
 	barra_vida.value = vida
+	
+	if vida <= 0:
+		morrer()
+		return
 	
 	if player:
 		var direcao = (global_position - player.global_position).normalized()
@@ -45,8 +58,25 @@ func tomar_dano(quantidade: float):
 	await get_tree().create_timer(0.2).timeout
 	modulate = Color.WHITE
 	
-	if vida <= 0:
-		queue_free()
+func morrer():
+	morrendo = true
+	remove_from_group("inimigos")
+	
+	if indo_para_tartaruga and alvo_especial and is_instance_valid(alvo_especial):
+		var outros = get_tree().get_nodes_in_group("inimigos")
+		if outros.size() > 0:
+			outros.pick_random().set_alvo(alvo_especial)
+		else:
+			GameManager.atordoado = false
+			
+	modulate = Color.WHITE
+	velocity = Vector2.ZERO
+	barra_vida.visible = false
+	$CollisionPolygon2D.set_deferred("disabled", true)
+	$area_dano.set_deferred("monitoring", false)
+	$AnimatedSprite2D.play("morte")
+	await $AnimatedSprite2D.animation_finished
+	queue_free()
 
 func set_alvo(alvo):
 	alvo_especial = alvo	
@@ -63,3 +93,11 @@ func _on_area_dano_body_entered(body: Node2D) -> void:
 		indo_para_tartaruga = false
 		$area_dano.collision_mask &= ~8
 		GameManager.tartaruga_eliminada()
+		
+func _checar_dano_continuo():
+	if GameManager.atordoado:
+		return
+	for body in $area_dano.get_overlapping_bodies():
+		if body.is_in_group("player"):
+			body.tomar_dano(global_position)
+			break		
