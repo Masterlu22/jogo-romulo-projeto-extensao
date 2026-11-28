@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ubmlofrianfo" path="res://enemy/inmigo_garrafa.gd" id="1_2i63t"]
 [ext_resource type="Texture2D" uid="uid://b1u6q0qfqmeo8" path="res://animations/garrafaAnimacao.png" id="2_2i63t"]
 [ext_resource type="Texture2D" uid="uid://b743tun0i7fln" path="res://animations/morte_garrafa.png" id="2_e0383"]
+[ext_resource type="Script" uid="uid://bqcorgbbr007d" path="res://enemy/som_dano.gd" id="4_o2md0"]
+[ext_resource type="AudioStream" uid="uid://oakayb5nsnnb" path="res://sounds/som-hit.wav" id="4_xrhg3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e0383"]
 atlas = ExtResource("2_2i63t")
@@ -131,5 +133,11 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_dano" unique_id=2122022078]
 position = Vector2(-4, 8)
 shape = SubResource("CapsuleShape2D_e0383")
+
+[node name="SomDano" type="AudioStreamPlayer" parent="." unique_id=2062293920]
+stream = ExtResource("4_xrhg3")
+volume_db = -5.0
+bus = &"SFX"
+script = ExtResource("4_o2md0")
 
 [connection signal="body_entered" from="area_dano" to="." method="_on_area_dano_body_entered"]

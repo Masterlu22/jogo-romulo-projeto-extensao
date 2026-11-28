@@ -1,5 +1,5 @@
 extends Label
 
 func _process(delta):
-	text = "Score: " + str(GameManager.pontuacao)
+	text = "Score: " + GameManager.formatar_numero(GameManager.pontuacao)
 	

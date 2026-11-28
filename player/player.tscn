@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dadgtaifvtkil" path="res://animations/romuloatacando.png" id="2_yw30f"]
 [ext_resource type="Texture2D" uid="uid://bof2345yrwjyf" path="res://animations/RomuloNadando.png" id="3_g1dw6"]
 [ext_resource type="Texture2D" uid="uid://dxvu7t0bfokqu" path="res://animations/romulo_atordoado.png" id="4_qjkh3"]
+[ext_resource type="Script" uid="uid://drfxxuo5636bm" path="res://player/som_ataque.gd" id="6_g6k8r"]
+[ext_resource type="AudioStream" uid="uid://bekrqm1208pa2" path="res://sounds/nadando (mp3cut.net).mp3" id="7_boad6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kqu6x"]
 radius = 58.0
@@ -182,6 +184,15 @@ monitorable = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="hitbox_espada" unique_id=2111737108]
 polygon = PackedVector2Array(-30, 86, -12, 96, 9, 93, 53, 81, 84, 55, 106, 29, 107, -7, 79, -58, 79, -81, 133, -28, 141, -1, 142, 33, 142, 53, 95, 78, 62, 97, 26, 105, -17, 106, -47, 67, -7, 93)
+
+[node name="SomAtaque" type="AudioStreamPlayer" parent="." unique_id=1520340001]
+bus = &"SFX"
+script = ExtResource("6_g6k8r")
+
+[node name="SomNadar" type="AudioStreamPlayer" parent="." unique_id=363411756]
+stream = ExtResource("7_boad6")
+volume_db = -15.0
+bus = &"SFX"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="hitbox_espada" to="." method="_on_hitbox_espada_body_entered"]

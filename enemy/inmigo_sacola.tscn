@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cqfh6qgip6v54" path="res://scripts/inmigo_sacola.gd" id="1_uhfv4"]
 [ext_resource type="Texture2D" uid="uid://nueoibu5bvjs" path="res://animations/sacola-Sheet.png" id="2_47djs"]
 [ext_resource type="Texture2D" uid="uid://c07bqtf402euv" path="res://animations/morte_sacola.png" id="3_1t274"]
+[ext_resource type="AudioStream" uid="uid://oakayb5nsnnb" path="res://sounds/som-hit.wav" id="4_hrr85"]
+[ext_resource type="Script" uid="uid://bqcorgbbr007d" path="res://enemy/som_dano.gd" id="4_nonc3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1t274"]
 atlas = ExtResource("2_47djs")
@@ -135,5 +137,11 @@ collision_layer = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_dano" unique_id=1800804306]
 position = Vector2(-1.5, 2)
 shape = SubResource("RectangleShape2D_47djs")
+
+[node name="SomDano" type="AudioStreamPlayer" parent="." unique_id=1921158016]
+stream = ExtResource("4_hrr85")
+volume_db = -5.0
+bus = &"SFX"
+script = ExtResource("4_nonc3")
 
 [connection signal="body_entered" from="area_dano" to="." method="_on_area_dano_body_entered"]

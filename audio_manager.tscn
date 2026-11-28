@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://0kahxqbmuw8n"]
+
+[ext_resource type="Script" uid="uid://33rppdfnjrt1" path="res://musica.gd" id="1_5olve"]
+[ext_resource type="Script" uid="uid://p1j2ruaaf5ng" path="res://audio_manager.gd" id="1_l2k84"]
+[ext_resource type="AudioStream" uid="uid://dnwb01cdpq55n" path="res://sounds/Musica_de_fundo.wav" id="1_nhx87"]
+[ext_resource type="Script" uid="uid://bv6km7ow75xtf" path="res://som_especial.gd" id="2_nhx87"]
+[ext_resource type="Script" uid="uid://pitprgfeiofx" path="res://som_game_over.gd" id="3_l2k84"]
+[ext_resource type="Script" uid="uid://badi7w88equsk" path="res://som_movimento.gd" id="4_l55mp"]
+
+[node name="AudioManager" type="Node2D" unique_id=717887905]
+script = ExtResource("1_l2k84")
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=784104258]
+stream = ExtResource("1_nhx87")
+volume_db = -12.0
+bus = &"Musica"
+script = ExtResource("1_5olve")
+
+[node name="SomEspecial" type="AudioStreamPlayer" parent="." unique_id=2043044356]
+bus = &"SFX"
+script = ExtResource("2_nhx87")
+
+[node name="SomGameOver" type="AudioStreamPlayer" parent="." unique_id=670133434]
+bus = &"SFX"
+script = ExtResource("3_l2k84")
+
+[node name="SomMovimento" type="AudioStreamPlayer" parent="." unique_id=163165516]
+bus = &"SFX"
+script = ExtResource("4_l55mp")

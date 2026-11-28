@@ -7,6 +7,8 @@ extends Node2D
 var timer_spawn := 0.0
 
 func _ready():
+	AudioManager.reiniciar_musica()
+	$SomAmbiente.finished.connect($SomAmbiente.play)
 	print("cenario iniciado! tempo: ", GameManager.tempo)
 
 func _process(delta):

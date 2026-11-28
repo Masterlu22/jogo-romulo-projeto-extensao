@@ -45,11 +45,13 @@ func tomar_dano(quantidade: float):
 		
 	vida -= quantidade
 	barra_vida.value = vida
-	
+	$SomDano.pitch_scale = randf_range(0.9, 1.1)
+	$SomDano.play()	
+
 	if vida <= 0:
 		morrer()
 		return
-	
+		
 	if player:
 		var direcao = (global_position - player.global_position).normalized()
 		knockback = direcao * 200.0
@@ -59,7 +61,12 @@ func tomar_dano(quantidade: float):
 	modulate = Color.WHITE
 	
 func morrer():
+	if morrendo:
+		return	
+		
 	morrendo = true
+	
+	GameManager.adicionar_kill()
 	remove_from_group("inimigos")
 	
 	if indo_para_tartaruga and alvo_especial and is_instance_valid(alvo_especial):

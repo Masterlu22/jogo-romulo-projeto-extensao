@@ -14,9 +14,14 @@ config/name="jogo_romulo_projeto_extensao"
 run/main_scene="uid://5jyktesnpu3l"
 config/features=PackedStringArray("4.6", "Mobile")
 
+[audio]
+
+buses/default_bus_layout="uid://ce5mo0e8bu0r0"
+
 [autoload]
 
 GameManager="*uid://bxklkamwr2f6y"
+AudioManager="*uid://0kahxqbmuw8n"
 
 [display]
 

@@ -12,13 +12,21 @@ var invencivel := false;
 var mortes_no_ataque := 0
 var imune := false
 const TEMPO_INVENCIVEL := 1.0
+const VOL_NADAR := -12.0
+const VOL_MUDO := -60.0
+const INICIO_NADAR := 0.10
 
 
 func _ready():
-	pass
+	$SomNadar.volume_db = VOL_MUDO
+	$SomNadar.play(INICIO_NADAR)
 	
 func _physics_process(delta: float) -> void:
+	if not $SomNadar.playing:
+		$SomNadar.play(INICIO_NADAR)
+	
 	if GameManager.atordoado:
+		$SomNadar.volume_db = move_toward($SomNadar.volume_db, VOL_MUDO, 120.0 * delta)
 		velocity = Vector2.ZERO
 		move_and_slide()
 		anim.play("romulo_atordoado")
@@ -46,7 +54,12 @@ func _physics_process(delta: float) -> void:
 			hitbox.scale.x = -1.0
 			
 	move_and_slide()
-
+	
+	var nadando = velocity.length() > 10.0 and not invencivel
+	var alvo_vol = VOL_NADAR if nadando else VOL_MUDO
+	$SomNadar.volume_db = move_toward($SomNadar.volume_db, alvo_vol, 120.0 * delta)
+	
+	
 	if Input.is_action_just_pressed("attack"):
 		atacando = true
 		anim.sprite_frames.set_animation_loop("attack", false)
@@ -70,7 +83,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 
 func _on_hitbox_espada_body_entered(body):
 	if body.is_in_group("inimigos"):
-		print("nome do inimigo: ", body.name)
 		GameManager.adicionar_pontos(15)
 		var dano = 25.0
 		

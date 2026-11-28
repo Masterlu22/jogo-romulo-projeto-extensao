@@ -23,9 +23,12 @@
 [ext_resource type="Script" uid="uid://dyg512wfqkqv5" path="res://scripts/label_score.gd" id="17_l8t4l"]
 [ext_resource type="Script" uid="uid://bwq4av0685ko6" path="res://scripts/sair_do_game.gd" id="17_xels8"]
 [ext_resource type="Script" uid="uid://hm3n7f02s8rl" path="res://scripts/recomeçar.gd" id="18_ai8ut"]
+[ext_resource type="Script" uid="uid://by47gm4qfu26q" path="res://scenes/sound.gd" id="18_w375f"]
 [ext_resource type="Texture2D" uid="uid://dq4r84vi48ga5" path="res://scenes/Tutorial de mecânicas (2) (1).png" id="21_1grh0"]
+[ext_resource type="Script" uid="uid://bihilyld7i2dy" path="res://scenes/label_kills.gd" id="22_m24l0"]
 [ext_resource type="Texture2D" uid="uid://clskl160iyoj1" path="res://icons/Coracao.png" id="23_noqsl"]
 [ext_resource type="Texture2D" uid="uid://bmejlnoptj4or" path="res://personagens coadjuvantes/tartarugaCoadjuvante.png" id="24_1grh0"]
+[ext_resource type="AudioStream" uid="uid://fbdnfrsa2s1i" path="res://sounds/ambiente.mp3" id="27_st77s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
 size = Vector2(1165, 20)
@@ -254,6 +257,7 @@ theme = SubResource("Theme_410sj")
 texture_normal = ExtResource("5_410sj")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("18_w375f")
 
 [node name="timer" type="TextureButton" parent="CanvasLayer/HBoxContainer2/VBoxContainer" unique_id=1739642559]
 custom_minimum_size = Vector2(62, 62)
@@ -281,6 +285,11 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Score: 0"
 script = ExtResource("17_l8t4l")
+
+[node name="label_kills" type="Label" parent="CanvasLayer/HBoxContainer2/VBoxContainer" unique_id=1743135479]
+layout_mode = 2
+text = "Kills : 0"
+script = ExtResource("22_m24l0")
 
 [node name="tutorial painel" type="Control" parent="CanvasLayer" unique_id=1319982995]
 visible = false
@@ -375,5 +384,11 @@ position = Vector2(484, 556)
 position = Vector2(734, 551)
 
 [node name="inimigos" type="Node2D" parent="." unique_id=1568917272]
+
+[node name="SomAmbiente" type="AudioStreamPlayer" parent="." unique_id=10111374]
+stream = ExtResource("27_st77s")
+volume_db = -18.0
+autoplay = true
+bus = &"Ambiente"
 
 [connection signal="pressed" from="CanvasLayer/HBoxContainer/VBoxContainer/Tutorial" to="CharacterBody2D" method="_on_tutorial_pressed"]

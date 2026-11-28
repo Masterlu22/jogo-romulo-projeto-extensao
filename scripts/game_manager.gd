@@ -1,20 +1,50 @@
 extends Node
 
+signal game_over
+
+var total_epeciais_utilizados := 0
+
 var tempo := 0.0
 var pontuacao := 0
+var kills := 0
 var vidas := 3
 var especial := 0.0
 var atordoado := false
+const SUFIXOS := ["", "K", "M", "Bi", "Tri", "Qa", "Qi"]
+
+signal kills_mudou(total)
 
 func _process(delta):
 	tempo += delta
 
-func reset():
-	print("reset chamado")
+func reset():	
 	tempo = 0.0
 	pontuacao = 0
 	vidas = 3
 	especial = 0.0
+	total_epeciais_utilizados = 0
+	kills = 0
+	kills_mudou.emit(kills)
+
+func formatar_numero(valor: int) -> String:
+	if valor < 1000:
+		return str(valor)
+	
+	var indice := 0
+	var numero_reduzido := float(valor)
+	while numero_reduzido >= 1000.0 and indice < SUFIXOS.size() - 1:
+		numero_reduzido /= 1000.0
+		indice += 1
+	
+	var truncado := floorf(numero_reduzido * 10.0) / 10.0
+	var texto := "%.1f" % truncado
+	if texto.ends_with(".0"):
+		texto = texto.trim_suffix(".0")
+	return texto + SUFIXOS[indice]
+			
+func adicionar_kill():
+	kills += 1
+	kills_mudou.emit(kills)
 
 func adicionar_pontos(valor: int):
 	pontuacao += valor
@@ -47,6 +77,7 @@ func tartaruga_eliminada():
 	if vidas <= 0:
 		atordoado = false
 		await Engine.get_main_loop().create_timer(0.5).timeout
+		AudioManager.parar_musica()
 		Engine.get_main_loop().change_scene_to_file("res://game_over.tscn")
 	
 	var player = get_tree().get_first_node_in_group("player")
@@ -57,6 +88,7 @@ func tartaruga_eliminada():
 			player.imune = false
 	
 func ativar_especial():
+	total_epeciais_utilizados += 1
 	if especial < 100.0:
 		return
 		

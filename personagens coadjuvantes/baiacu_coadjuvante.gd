@@ -17,8 +17,7 @@ func _physics_process(delta: float) -> void:
 		return
 			
 	if global_position.y > ponto_alvo.y:
-		velocity = Vector2(0, -velocidade_subida)
-		move_and_slide()
+		global_position.y -= velocidade_subida * delta
 	else:
 		explodir()
 		

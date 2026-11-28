@@ -1,7 +1,7 @@
 extends Control
 
 func _ready() -> void:
-	pass 
+	AudioManager.parar_musica()
 
 func _process(delta: float) -> void:
 	pass

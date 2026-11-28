@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://by4tvf1m453xj" path="res://enemy/inimigo_canudo.gd" id="1_3jld6"]
 [ext_resource type="Texture2D" uid="uid://b5jjp8kyw2iyj" path="res://animations/canudoAnimacao.png" id="2_a0jyt"]
 [ext_resource type="Texture2D" uid="uid://qmn0ev1xrvqh" path="res://animations/morte_canudo.png" id="3_a0jyt"]
+[ext_resource type="AudioStream" uid="uid://oakayb5nsnnb" path="res://sounds/som-hit.wav" id="4_ld3j0"]
+[ext_resource type="Script" uid="uid://bqcorgbbr007d" path="res://enemy/som_dano.gd" id="4_page2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dv0ob"]
 atlas = ExtResource("2_a0jyt")
@@ -136,5 +138,11 @@ collision_layer = 2
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="area_dano" unique_id=1614718223]
 scale = Vector2(0.30797914, 0.277368)
 polygon = PackedVector2Array(-62, 152, -53, 141, -9.74092, 3.6053183, 32.469734, -54.079773, 87.66828, -64.89573, 51.951572, -75.711685, 87.66828, -61.290413, 100.65617, -64.89573, 125, -70, 159, -104, 160, -143, 106, -160, -35, -161, -59, -146, -82, -108, -92, -58, -103, -31, -93, -9, -100, 44, -113, 84, -123, 132, -112, 158, -63, 161)
+
+[node name="SomDano" type="AudioStreamPlayer" parent="." unique_id=814359776]
+stream = ExtResource("4_ld3j0")
+volume_db = -5.0
+bus = &"SFX"
+script = ExtResource("4_page2")
 
 [connection signal="body_entered" from="area_dano" to="." method="_on_area_dano_body_entered"]
