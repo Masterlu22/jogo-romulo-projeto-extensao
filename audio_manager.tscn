@@ -13,9 +13,11 @@ script = ExtResource("1_l2k84")
 stream = ExtResource("1_nhx87")
 volume_db = -12.0
 bus = &"Musica"
+playback_type = 1
 script = ExtResource("1_5olve")
 
 [node name="SomEspecial" type="AudioStreamPlayer" parent="." unique_id=2043044356]
 stream = ExtResource("4_nhx87")
 bus = &"SFX"
+playback_type = 1
 script = ExtResource("2_nhx87")
