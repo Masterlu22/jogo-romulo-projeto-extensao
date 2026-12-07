@@ -25,13 +25,13 @@ func explodir():
 	explodindo = true
 	anim.play("explosao")
 	area_explosao.monitoring = true
-		
+	AudioManager.tocar_especial()
 	await get_tree().create_timer(0.1).timeout		
 	
 	var pontos = 150
 	for body in area_explosao.get_overlapping_bodies():
 		if body.is_in_group("inimigos"):
-			body.tomar_dano(999.0)
+			body.tomar_dano(999.0, false)
 			pontos += 60
 				
 	GameManager.adicionar_pontos(pontos)

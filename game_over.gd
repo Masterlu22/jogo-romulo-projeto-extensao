@@ -5,7 +5,7 @@ const MENSAGENS := [
 	"O planeta está em crise, com a cadeia alimentar extremamente afetada. 
 	 O aquecimento global avança exponencialmente e o fim do planeta Terra está próximo",
 	"No entanto, você lutou bravamente, e mesmo que tudo tenha-se encerrado, considere-se um verdadeiro herói",
-	"Lembre-se: Isto trata-se de um jogo. No mundo real, o ecossitema marítimico ainda pode ser salvo",
+	"Lembre-se: Isto trata-se apenas de um jogo. No mundo real, o ecossitema marítimico ainda pode ser salvo",
 	"Objetos de plásticos e diversos outros resíduos são descartados no mar diariamente, afetando este ecossitema por inteiro",
 	"Cada pequena escolha, como descartar o lixo corretamente, já constribui para a reversão desta situação caótica",
 	"Recomece o jogo quando e quantas vezes quiser", 

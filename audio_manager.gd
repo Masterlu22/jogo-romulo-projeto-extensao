@@ -12,3 +12,6 @@ func alternar_mudo() -> bool:
 	var mudo = not AudioServer.is_bus_mute(bus)
 	AudioServer.set_bus_mute(bus, mudo)
 	return mudo
+
+func tocar_especial():
+	$SomEspecial.play()

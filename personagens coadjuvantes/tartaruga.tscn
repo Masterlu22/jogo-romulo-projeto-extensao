@@ -1,21 +1,88 @@
 [gd_scene format=3 uid="uid://rxslqid54mig"]
 
-[ext_resource type="Texture2D" uid="uid://bmejlnoptj4or" path="res://personagens coadjuvantes/tartarugaCoadjuvante.png" id="1_bayb4"]
 [ext_resource type="Script" uid="uid://cyyrx8ab0oj2m" path="res://personagens coadjuvantes/tartaruga.gd" id="1_dotlj"]
+[ext_resource type="Texture2D" uid="uid://crute4v1dws5j" path="res://animations/tartarugaCoadjuvante Sheet.png" id="2_if0x0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xv4i"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(0, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p636x"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(33, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpwbh"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(66, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05qy1"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(99, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eicyh"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(132, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rxw0"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(165, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_impha"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(198, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r8f4a"]
+atlas = ExtResource("2_if0x0")
+region = Rect2(231, 0, 33, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pp3te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xv4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p636x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpwbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05qy1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eicyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rxw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_impha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r8f4a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bayb4"]
-radius = 35.0
-height = 70.0
+radius = 33.0
+height = 68.0
 
 [node name="tartaruga" type="CharacterBody2D" unique_id=1996568221 groups=["tartarugas"]]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("1_dotlj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1448010796]
-scale = Vector2(0.3007576, 0.22968748)
-texture = ExtResource("1_bayb4")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1546726755]
+position = Vector2(0, 2.0000002)
+scale = Vector2(2.8068178, 2.1953123)
+sprite_frames = SubResource("SpriteFrames_pp3te")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1083160271]
-position = Vector2(-7, 13)
+position = Vector2(-6, 12)
 shape = SubResource("CapsuleShape2D_bayb4")

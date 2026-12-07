@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://1ld0a6prrfej" path="res://scripts/especial_bar.gd" id="14_ff1v8"]
 [ext_resource type="Script" uid="uid://cyqho1ft2bkht" path="res://scripts/timer.gd" id="14_i5jc7"]
 [ext_resource type="Script" uid="uid://dc0jhvfn5yop6" path="res://scripts/voltar_a_jogar.gd" id="16_2t6fq"]
+[ext_resource type="Script" uid="uid://c5ls37jpalg8h" path="res://scripts/aperte_shift.gd" id="16_3cfyx"]
 [ext_resource type="Script" uid="uid://dyg512wfqkqv5" path="res://scripts/label_score.gd" id="17_l8t4l"]
 [ext_resource type="Script" uid="uid://bwq4av0685ko6" path="res://scripts/sair_do_game.gd" id="17_xels8"]
 [ext_resource type="Script" uid="uid://hm3n7f02s8rl" path="res://scripts/recomeçar.gd" id="18_ai8ut"]
@@ -163,6 +164,16 @@ offset_bottom = 240.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_835ul")
 show_percentage = false
 script = ExtResource("14_ff1v8")
+
+[node name="aperte_shift" type="Label" parent="CanvasLayer" unique_id=1131690650]
+visible = false
+offset_left = 35.0
+offset_top = 212.0
+offset_right = 150.0
+offset_bottom = 235.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Pressione Shift"
+script = ExtResource("16_3cfyx")
 
 [node name="life_bar" type="ProgressBar" parent="CanvasLayer" unique_id=1693022836]
 custom_minimum_size = Vector2(160, 30)

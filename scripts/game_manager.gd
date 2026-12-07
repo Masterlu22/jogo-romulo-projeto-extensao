@@ -88,10 +88,11 @@ func tartaruga_eliminada():
 			player.imune = false
 	
 func ativar_especial():
-	total_epeciais_utilizados += 1
+	
 	if especial < 100.0:
 		return
-		
+	
+	total_epeciais_utilizados += 1	
 	especial = 0.0
 	
 	var cena_baiacu = preload("res://personagens coadjuvantes/baiacuCoadjuvante.tscn") 
@@ -101,6 +102,6 @@ func ativar_especial():
 	for i in range(3):
 		var baiacu = cena_baiacu.instantiate()
 		baiacu.global_position = Vector2(viewport_size.x * (i + 1) / 4.0, viewport_size.y + 100)
-		cenario.add_child(baiacu)	
+		cenario.add_child(baiacu)		
 	
 	

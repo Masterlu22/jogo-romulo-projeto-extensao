@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var knockback := Vector2.ZERO
-var velocidade := 120.0
+var velocidade := 190.0
 var player: Node2D
 var vida := 100.0
 var alvo_especial = null
@@ -39,14 +39,16 @@ func _physics_process(delta: float) -> void:
 			
 	_checar_dano_continuo()		
 
-func tomar_dano(quantidade: float):
+func tomar_dano(quantidade: float, com_som := true):
 	if morrendo:
 		return
 		
 	vida -= quantidade
 	barra_vida.value = vida
-	$SomDano.pitch_scale = randf_range(0.9, 1.1)
-	$SomDano.play()	
+	
+	if com_som:
+		$SomDano.pitch_scale = randf_range(0.9, 1.1)
+		$SomDano.play()	
 
 	if vida <= 0:
 		morrer()
