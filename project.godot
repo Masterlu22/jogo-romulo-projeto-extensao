@@ -17,7 +17,6 @@ config/features=PackedStringArray("4.6", "Mobile")
 [audio]
 
 buses/default_bus_layout="uid://ce5mo0e8bu0r0"
-driver/output_latency.web=100
 
 [autoload]
 
