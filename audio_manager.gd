@@ -1,14 +1,8 @@
 extends Node2D
 
-var retomar_musica := false
-var pos_musica := 0
-
-func _ready():
-	process_mode = Node.PROCESS_MODE_ALWAYS
-	$Musica.finished.connect($Musica.play)
-	
-func _process(_delta):
-	$Musica.stream_paused = get_tree().paused			
+func tocar_musica():
+	if not $Musica.playing:
+		$Musica.play()		
 		
 func parar_musica():
 	$Musica.stop()	
